@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MU Result Portal | Online Scorecard</title>
+    <style>
+        :root {
+            --mu-blue: #003366;
+            --mu-gold: #ffcc00;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            background-color: var(--mu-blue);
+            color: white;
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--mu-gold);
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-top: 40px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 { color: var(--mu-blue); text-align: center; margin-top: 0; }
+
+        .form-group { margin-bottom: 15px; }
+
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .btn-check {
+            background-color: var(--mu-blue);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px; 
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Result Section */
+        #resultPage {
+            display: none;
+            text-align: center;
+        }
+
+        .result-header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+
+        .cgpa-circle {
+            width: 110px;
+            height: 110px;
+            line-height: 110px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 15px auto;
+            border: 3px solid #2e7d32;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>UNIVERSITY OF MUMBAI</h1>
+    <p>Examination Results Portal 2025-26</p>
+</div>
+
+<div class="card" id="formPage">
+    <h2>Sem I - Check Result</h2>
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="nameInput" placeholder="Enter Name">
+    </div>
+    <div class="form-group">
+        <label>Seat Number</label>
+        <input type="text" id="seatInput" placeholder="Enter Seat No.">
+    </div>
+    <div class="form-group">
+        <label>16-Digit PRN</label>
+        <input type="number" id="prnInput" placeholder="Enter PRN">
+    </div>
+    <button class="btn-check" onclick="showResult()">View Result</button>
+</div>
+
+<div class="card" id="resultPage">
+    <div class="result-header">
+        <h3 style="margin:0; color:#003366;">Digital Statement of Marks</h3>
+    </div>
+
+    <div class="info-row">
+        <span><strong>Student Name:</strong></span>
+        <span id="resName"></span>
+    </div>
+    <div class="info-row">
+        <span><strong>Seat No:</strong></span>
+        <span id="resSeat" style="color: blue; font-weight: bold;"></span>
+    </div>
+    <div class="info-row">
+        <span><strong>PRN:</strong></span>
+        <span id="resPRN"></span>
+    </div>
+
+    <div class="cgpa-circle" id="resCGPA">0.00</div>
+    <p style="margin:0; font-weight: bold; color: #2e7d32;">RESULT: PASS</p>
+    
+    <button class="btn-print" onclick="prankAlert()">CLICK FOR PRINT</button>
+</div>
+
+<div class="footer">
+    &copy; Mumbai University Examination House.
+</div>
+
+<script>
+    function showResult() {
+        const name = document.getElementById('nameInput').value;
+        const seat = document.getElementById('seatInput').value;
+        const prn = document.getElementById('prnInput').value;
+
+        if(!name || !seat || !prn) {
+            alert("Sagle details bhara pehle!");
+            return;
+        }
+
+        const randomCGPA = (Math.random() * (9.8 - 8.2) + 8.2).toFixed(2);
+
+        document.getElementById('formPage').style.display = 'none';
+        document.getElementById('resultPage').style.display = 'block';
+
+        document.getElementById('resName').innerText = name.toUpperCase();
+        document.getElementById('resSeat').innerText = seat.toUpperCase();
+        document.getElementById('resPRN').innerText = prn;
+        document.getElementById('resCGPA').innerText = randomCGPA;
+    }
+
+    function prankAlert() {
+        alert("GUYS IT'S A PRANK! 😂😂😂\nShare this with your friends!");
+    }
+</script>
+
+</body>
+</html>
